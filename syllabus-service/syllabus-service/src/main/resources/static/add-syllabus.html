@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Add Syllabus</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+        body {
+          background: linear-gradient(270deg, #6a11cb, #2575fc, #43cea2, #185a9d, #6a11cb);
+          background-size: 200% 200%;
+          animation: gradientMove 8s ease-in-out infinite;
+          font-family: 'Roboto', Arial, sans-serif;
+          min-height: 100vh;
+          margin: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        @keyframes gradientMove {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+
+        .subject-slider {
+          width: 100vw;
+          overflow: hidden;
+          margin-bottom: 24px;
+          position: fixed;
+          top: 0;
+          left: 0;
+          z-index: 10;
+          height: 70px;
+          background: transparent;
+        }
+
+        .slider-track {
+          display: flex;
+          width: max(3000px, 200vw);
+          animation: scrollSubjects 18s linear infinite;
+          align-items: center;
+        }
+
+        .slider-track img {
+          width: 56px;
+          height: 56px;
+          margin: 0 18px;
+          filter: drop-shadow(0 2px 6px rgba(0,0,0,0.08));
+          background: #fff;
+          border-radius: 50%;
+          padding: 6px;
+        }
+
+        @keyframes scrollSubjects {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+
+        .form-card {
+          position: relative;
+          z-index: 2;
+          margin-top: 90px;
+          background: #fff;
+          border-radius: 18px;
+          box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+          padding: 40px 32px 32px 32px;
+          max-width: 420px;
+          width: 100%;
+          text-align: left;
+        }
+
+        .form-card h2 {
+          font-family: 'Montserrat', sans-serif;
+          text-align: center;
+          margin-bottom: 24px;
+          color: #222;
+        }
+
+        label {
+          font-weight: 500;
+          margin-top: 16px;
+          display: block;
+          color: #333;
+        }
+
+        input, textarea {
+          width: 100%;
+          padding: 10px;
+          margin-top: 6px;
+          border-radius: 6px;
+          border: 1px solid #ccc;
+          font-size: 1rem;
+          font-family: 'Roboto', Arial, sans-serif;
+          box-sizing: border-box;
+        }
+
+        textarea {
+          resize: vertical;
+          min-height: 60px;
+        }
+
+        .chip-input-container {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+          position: relative;
+          border: 1px solid #ccc;
+          padding: 6px;
+          border-radius: 6px;
+          background: #fff;
+        }
+
+        .chips {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+
+        .chip {
+          background-color: #2575fc;
+          color: #fff;
+          padding: 6px 10px;
+          border-radius: 20px;
+          display: flex;
+          align-items: center;
+          font-size: 0.9rem;
+        }
+
+        .chip .remove-chip {
+          margin-left: 8px;
+          cursor: pointer;
+          font-weight: bold;
+        }
+
+        .suggestion-box {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          background: #fff;
+          border: 1px solid #ccc;
+          max-height: 150px;
+          overflow-y: auto;
+          z-index: 1000;
+        }
+
+        .suggestion-box div {
+          padding: 8px;
+          cursor: pointer;
+        }
+
+        .suggestion-box div:hover {
+          background-color: #f0f0f0;
+        }
+
+        button {
+          margin-top: 28px;
+          width: 100%;
+          padding: 14px;
+          background: linear-gradient(90deg, #2575fc 0%, #6a11cb 100%);
+          color: #fff;
+          border: none;
+          border-radius: 8px;
+          font-size: 1.1rem;
+          font-weight: 600;
+          cursor: pointer;
+          box-shadow: 0 4px 16px rgba(37, 117, 252, 0.15);
+          transition: background 0.2s, transform 0.2s;
+        }
+
+        button:hover {
+          background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+          transform: translateY(-2px) scale(1.03);
+        }
+
+        .back-link {
+          display: block;
+          text-align: center;
+          margin-top: 18px;
+          color: #2575fc;
+          text-decoration: none;
+          font-size: 1rem;
+        }
+
+        .back-link:hover {
+          text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="subject-slider">
+    <div class="slider-track">
+        <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f4d6.svg" alt="Book" />
+        <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f52c.svg" alt="Microscope" />
+        <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f4d7.svg" alt="Math" />
+        <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f3b8.svg" alt="Music" />
+        <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f3a8.svg" alt="Art" />
+        <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f52b.svg" alt="Physics" />
+        <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f393.svg" alt="Graduation" />
+        <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f4da.svg" alt="Books" />
+    </div>
+</div>
+
+<div class="form-card">
+    <h2>Add Syllabus</h2>
+    <form id="syllabusForm">
+        <label for="subject">Subject:</label>
+        <input type="text" id="subject" name="subject" required>
+
+        <label for="description">Description:</label>
+        <textarea id="description" name="description" required></textarea>
+
+        <label for="topics">Topics:</label>
+        <input type="text" id="topics" name="topics" required>
+
+        <label for="tags">Tags (select from suggestions): <span style="color:red">*</span></label>
+        <div id="tag-chip-container" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;"></div>
+        <input type="text" id="tags-input" name="tags-input" placeholder="Type to search tags..." autocomplete="off">
+        <div id="tag-suggestions" style="border:1px solid #ccc; display:none; background:#fff; position:absolute; z-index:1000; max-height:120px; overflow-y:auto;"></div>
+        <input type="hidden" id="tags" name="tags">
+        <div id="tags-error" style="color:red;display:none;">Please select at least one tag.</div>
+
+        <label for="duration">Duration (hours):</label>
+        <input type="number" id="duration" name="duration" min="1" required>
+
+        <button type="submit">Add Syllabus</button>
+    </form>
+    <a href="/index.html" class="back-link">&larr; Back to Home</a>
+</div>
+
+<script>
+let tagMasterList = [];
+let selectedTags = [];
+
+async function fetchTagMaster() {
+    const res = await fetch('/api/syllabus/tags/master');
+    if (res.ok) {
+        tagMasterList = await res.json();
+    }
+}
+
+function renderTagChips() {
+    const container = document.getElementById('tag-chip-container');
+    container.innerHTML = selectedTags.map(tag => `<span class='tag-chip' style='background:#e0e7ff;padding:4px 10px;border-radius:12px;display:inline-flex;align-items:center;gap:6px;'>${tag}<span class='remove-tag' data-tag='${tag}' style='cursor:pointer;font-weight:bold;'>&times;</span></span>`).join('');
+    document.getElementById('tags').value = selectedTags.join(',');
+}
+
+function showSuggestions(input) {
+    const suggestionsDiv = document.getElementById('tag-suggestions');
+    const val = input.value.trim().toLowerCase();
+    if (!val) {
+        suggestionsDiv.style.display = 'none';
+        return;
+    }
+    const matches = tagMasterList.filter(tag => tag.name.toLowerCase().includes(val) && !selectedTags.includes(tag.name));
+    if (matches.length === 0) {
+        suggestionsDiv.style.display = 'none';
+        return;
+    }
+    suggestionsDiv.innerHTML = matches.map(tag => `<div class='tag-suggestion-item' style='padding:6px;cursor:pointer;'>${tag.name}</div>`).join('');
+    suggestionsDiv.style.display = 'block';
+    const inputRect = input.getBoundingClientRect();
+    suggestionsDiv.style.left = input.offsetLeft + 'px';
+    suggestionsDiv.style.top = (input.offsetTop + input.offsetHeight) + 'px';
+    suggestionsDiv.style.width = input.offsetWidth + 'px';
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    fetchTagMaster();
+    const tagsInput = document.getElementById('tags-input');
+    const suggestionsDiv = document.getElementById('tag-suggestions');
+    const chipContainer = document.getElementById('tag-chip-container');
+    tagsInput.addEventListener('input', function() {
+        showSuggestions(tagsInput);
+    });
+    tagsInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ',') {
+            e.preventDefault();
+            const val = tagsInput.value.trim();
+            if (val && tagMasterList.some(t => t.name === val) && !selectedTags.includes(val)) {
+                selectedTags.push(val);
+                renderTagChips();
+                tagsInput.value = '';
+                document.getElementById('tag-suggestions').style.display = 'none';
+            }
+        }
+    });
+    tagsInput.addEventListener('blur', function() {
+        setTimeout(() => suggestionsDiv.style.display = 'none', 200);
+    });
+    suggestionsDiv.addEventListener('mousedown', function(e) {
+        if (e.target.classList.contains('tag-suggestion-item')) {
+            const tag = e.target.textContent;
+            if (!selectedTags.includes(tag)) {
+                selectedTags.push(tag);
+                renderTagChips();
+            }
+            tagsInput.value = '';
+            suggestionsDiv.style.display = 'none';
+            tagsInput.focus();
+        }
+    });
+    chipContainer.addEventListener('mousedown', function(e) {
+        if (e.target.classList.contains('remove-tag')) {
+            const tag = e.target.getAttribute('data-tag');
+            selectedTags = selectedTags.filter(t => t !== tag);
+            renderTagChips();
+        }
+    });
+});
+
+document.getElementById('syllabusForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const subject = document.getElementById('subject').value;
+    const description = document.getElementById('description').value;
+    const topicsRaw = document.getElementById('topics').value;
+    const duration = document.getElementById('duration').value;
+    const topics = topicsRaw.split(',').map(t => t.trim()).filter(t => t.length > 0);
+    const tags = selectedTags;
+    if (tags.length === 0) {
+        document.getElementById('tags-error').style.display = 'block';
+        return;
+    } else {
+        document.getElementById('tags-error').style.display = 'none';
+    }
+    const data = {
+        subject,
+        description,
+        topics,
+        duration,
+        tags
+    };
+    try {
+        const response = await fetch('/api/syllabus', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+        if (response.ok) {
+            alert('Syllabus added successfully!');
+            window.location.href = '/index.html';
+        } else {
+            const err = await response.text();
+            alert('Failed to add syllabus: ' + err);
+        }
+    } catch (error) {
+        alert('Error: ' + error.message);
+    }
+});
+</script>
+</body>
+</html>

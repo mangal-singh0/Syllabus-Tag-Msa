@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Tag</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(270deg, #6a11cb, #2575fc, #43cea2, #185a9d, #6a11cb);
+            background-size: 200% 200%;
+            animation: gradientMove 8s ease-in-out infinite;
+            font-family: 'Roboto', Arial, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .form-card {
+            position: relative;
+            z-index: 2;
+            margin-top: 90px;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            padding: 40px 32px 32px 32px;
+            max-width: 420px;
+            width: 100%;
+            text-align: left;
+        }
+        .form-card h2 {
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+            margin-bottom: 24px;
+            color: #222;
+        }
+        label {
+            font-weight: 500;
+            margin-top: 16px;
+            display: block;
+            color: #333;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            font-family: 'Roboto', Arial, sans-serif;
+            box-sizing: border-box;
+        }
+        button {
+            margin-top: 28px;
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #2575fc 0%, #6a11cb 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(37, 117, 252, 0.15);
+            transition: background 0.2s, transform 0.2s;
+        }
+        button:hover {
+            background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+            transform: translateY(-2px) scale(1.03);
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #2575fc;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .math-formula {
+            position: fixed;
+            font-family: 'Times New Roman', serif;
+            font-size: 2.1rem;
+            color: #fff;
+            opacity: 0.18;
+            pointer-events: none;
+            z-index: 5;
+            white-space: nowrap;
+            user-select: none;
+            text-shadow: 0 2px 8px #000, 0 0px 2px #2575fc;
+            will-change: transform;
+        }
+        .formula1 { left: 5vw; top: 10vh; animation: mathMove1 18s linear infinite; }
+        .formula2 { left: 60vw; top: 20vh; animation: mathMove2 22s linear infinite; }
+        .formula3 { left: 20vw; top: 60vh; animation: mathMove3 25s linear infinite; }
+        .formula4 { left: 80vw; top: 40vh; animation: mathMove4 20s linear infinite; }
+        .formula5 { left: 40vw; top: 80vh; animation: mathMove5 24s linear infinite; }
+        .formula6 { left: 10vw; top: 50vh; animation: mathMove6 21s linear infinite; }
+        .formula7 { left: 70vw; top: 70vh; animation: mathMove7 23s linear infinite; }
+        .formula8 { left: 50vw; top: 30vh; animation: mathMove8 19s linear infinite; }
+        @keyframes mathMove1 { 0%{transform:translateY(0);} 100%{transform:translateY(60vh);} }
+        @keyframes mathMove2 { 0%{transform:translateX(0);} 100%{transform:translateX(-50vw);} }
+        @keyframes mathMove3 { 0%{transform:translateY(0);} 100%{transform:translateY(-60vh);} }
+        @keyframes mathMove4 { 0%{transform:translateX(0);} 100%{transform:translateX(-60vw);} }
+        @keyframes mathMove5 { 0%{transform:translateY(0);} 100%{transform:translateY(-70vh);} }
+        @keyframes mathMove6 { 0%{transform:translateX(0);} 100%{transform:translateX(60vw);} }
+        @keyframes mathMove7 { 0%{transform:translateY(0);} 100%{transform:translateY(60vh);} }
+        @keyframes mathMove8 { 0%{transform:translateX(0);} 100%{transform:translateX(-40vw);} }
+    </style>
+</head>
+<body>
+<!-- Animated Math Formulas -->
+
+<div class="form-card">
+    <h2>Add New Tag</h2>
+    <form id="addTagForm">
+        <label for="tagName">Tag Name <span style="color:red">*</span></label>
+        <input type="text" class="form-control" id="tagName" name="tagName" required>
+        <button type="submit">Save Tag</button>
+    </form>
+    <div id="message" class="mt-3"></div>
+    <a href="/index.html" class="back-link">&larr; Back to Home</a>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script>
+    document.getElementById('addTagForm').addEventListener('submit', async function(event) {
+        event.preventDefault();
+        const tagName = document.getElementById('tagName').value;
+        if (!tagName.trim()) {
+            document.getElementById('message').innerHTML = '<div class="alert alert-danger">Tag name is required.</div>';
+            return;
+        }
+        const response = await fetch('/api/syllabus/tags/master', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ name: tagName })
+        });
+        const messageDiv = document.getElementById('message');
+        if (response.ok) {
+            messageDiv.innerHTML = '<div class="alert alert-success">Tag added successfully!</div>';
+            document.getElementById('addTagForm').reset();
+        } else {
+            const error = await response.text();
+            messageDiv.innerHTML = `<div class="alert alert-danger">Failed to add tag: ${error}</div>`;
+        }
+    });
+    document.addEventListener("DOMContentLoaded", function() {
+      renderMathInElement(document.body, {
+        delimiters: [
+          {left: "$", right: "$", display: false},
+          {left: "\\(", right: "\\)", display: false},
+          {left: "$$", right: "$$", display: true},
+          {left: "\\[", right: "\\]", display: true}
+        ]
+      });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Tag Details</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(270deg, #6a11cb, #2575fc, #43cea2, #185a9d, #6a11cb);
+            background-size: 200% 200%;
+            animation: gradientMove 8s ease-in-out infinite;
+            font-family: 'Roboto', Arial, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .container {
+            max-width: 700px;
+            margin: 60px auto 0 auto;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            padding: 36px 24px 24px 24px;
+        }
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+            color: #222;
+            margin-bottom: 32px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+        th, td {
+            padding: 14px 10px;
+            text-align: left;
+        }
+        th {
+            background: #6a11cb;
+            color: #fff;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background: #f5f6fa;
+        }
+        tr:nth-child(odd) {
+            background: #fff;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #2575fc;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border-radius: 6px;
+            padding: 8px 18px;
+            background: #f5f6fa;
+            transition: background 0.2s;
+        }
+        .back-link:hover {
+            background: #6a11cb;
+            color: #fff;
+        }
+        .error {
+            color: #c00;
+            text-align: center;
+            margin: 18px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Tag Details</h1>
+    <div id="tag-table"></div>
+
+    <a id="back-link" class="back-link">&larr; Back</a>
+
+    
+</div>
+<script>
+    function getQueryParam(name) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(name);
+    }
+
+    async function fetchTags() {
+        const tableDiv = document.getElementById('tag-table');
+        tableDiv.innerHTML = '<p>Loading...</p>';
+        const syllabusId = getQueryParam('syllabusid');
+        let apiUrl;
+        if (syllabusId) {
+            apiUrl = `http://localhost:8082/api/tags/syllabus/${encodeURIComponent(syllabusId)}`;
+        } else {
+            apiUrl = 'http://localhost:8082/api/tags/master';
+        }
+        try {
+            const res = await fetch(apiUrl);
+            if (!res.ok) throw new Error('Failed to fetch tag data');
+            const data = await res.json();
+            if (!Array.isArray(data) || data.length === 0) {
+                tableDiv.innerHTML = '<div class="error">No tags found.</div>';
+                return;
+            }
+            let html = '<table><thead><tr>' +
+             '<th>Tag ID</th>' +
+                '<th>Tag Name</th>' +
+                '</tr></thead><tbody>';
+            for (const t of data) {
+                html += `<tr>
+                 <td>${t.id || t.id || ''}</td>
+                    <td>${t.name || t.tagName || ''}</td>
+                </tr>`;
+            }
+            html += '</tbody></table>';
+            tableDiv.innerHTML = html;
+        } catch (err) {
+            tableDiv.innerHTML = `<div class='error'>${err.message}</div>`;
+        }
+    }
+    fetchTags();
+
+    // Set back-link based on syllabusid param
+    const syllabusId = new URLSearchParams(window.location.search).get('syllabusid');
+    const backLink = document.getElementById('back-link');
+    if (syllabusId) {
+        backLink.href = '/view-syllabus.html';
+        backLink.textContent = '← Back to Syllabus';
+    } else {
+        backLink.href = '/index.html';
+        backLink.textContent = '← Back to Home';
+    }
+</script>
+</body>
+</html>
